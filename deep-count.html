@@ -376,12 +376,10 @@ setTimeout(() => {
 
     clearInterval(restartingInterval);
 
-    timerLabel.textContent = "LIVE TIMER";
-    timerLabel.style.color = "#83ff9d";
+    timerLabel.style.display = "none";
+timerDots.style.display = "none";
 
-    timerDots.style.display = "none";
-
-    countdowns.classList.add("visible");
+countdowns.classList.add("visible");
 
 }, 5000);
 
