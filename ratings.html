@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GILLA RATINGS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #171a19;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+header h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin: 0;
+    color: #baffb5;
+    text-shadow: 0 0 10px #39ff14, 0 0 25px #39ff14;
+}
+
+.header-line {
+    width: 85%;
+    max-width: 750px;
+    height: 2px;
+    background: #39ff14;
+    box-shadow: 0 0 12px #39ff14;
+    margin: 20px auto;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.category {
+    color: #65ff4c;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 35px 0 15px;
+}
+
+.monster {
+    border: 2px solid #39ff14;
+    border-radius: 5px;
+    background: #202522;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 8px rgba(57,255,20,0.25);
+    transition: 0.2s;
+}
+
+.monster:hover {
+    box-shadow: 0 0 18px rgba(57,255,20,0.55);
+    transform: translateY(-2px);
+}
+
+.monster-name {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.mode {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.default {
+    color: #ffe04b;
+}
+
+.passive {
+    color: #39ff75;
+}
+
+.aggressive {
+    color: #ff4545;
+}
+
+.rating-title {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #b9b9b9;
+    margin-bottom: 5px;
+}
+
+.rating {
+    font-size: 23px;
+    font-weight: 900;
+    color: #65ff4c;
+}
+
+.rated-by {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.uncounted {
+    color: #ffe04b;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.footer {
+    text-align: center;
+    color: #858585;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    padding: 35px 20px 45px;
+}
+
+@media(max-width: 500px) {
+    .monster {
+        padding: 18px;
+    }
+
+    .monster-name {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GILLA RATINGS</h1>
+    <div class="header-line"></div>
+</header>
+
+<main class="container">
+
+    <div class="category">MONSTERS</div>
+
+    <!-- GRINER -->
+    <div class="monster">
+        <div class="monster-name">GRINER</div>
+        <div class="mode default">MODE: DEFAULT</div>
+
+        <div class="rating-title">BTM RATINGS</div>
+        <div class="rating">RATED 6/10</div>
+        <div class="rated-by">RATED BY COOLEST</div>
+    </div>
+
+    <!-- CHAINSAW -->
+    <div class="monster">
+        <div class="monster-name">CHAINSAW</div>
+        <div class="mode passive">MODE: PASSIVE</div>
+
+        <div class="rating-title">BTM RATINGS</div>
+        <div class="rating">RATED 9/10</div>
+        <div class="rated-by">RATED BY COOLEST</div>
+    </div>
+
+    <!-- MINER -->
+    <div class="monster">
+        <div class="monster-name">MINER</div>
+        <div class="mode default">MODE: DEFAULT</div>
+
+        <div class="rating-title">BTM RATINGS</div>
+        <div class="uncounted">RATINGS COULDN'T BE FOUND</div>
+    </div>
+
+    <!-- DEMON -->
+    <div class="monster">
+        <div class="monster-name">DEMON</div>
+        <div class="mode aggressive">MODE: AGGRESSIVE</div>
+
+        <div class="rating-title">BTM RATINGS</div>
+        <div class="rating">RATED 10/10</div>
+        <div class="rated-by">RATED BY COOLEST</div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    MORE MONSTERS WILL BE ADDED TO THE LIST
+    WHEN THEY ARE RELEASED IN THE GAME.
+</footer>
+
+</body>
+</html>
