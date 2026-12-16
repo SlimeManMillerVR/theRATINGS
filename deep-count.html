@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GO DEEP - COUNT</title>
+<title>GO DEEP</title>
 
 <style>
 * {
@@ -15,78 +15,109 @@ body {
     margin: 0;
     height: 100vh;
     overflow: hidden;
-    background: #101211;
+    background:
+        radial-gradient(ellipse at center, #202622 0%, #111512 65%, #090b0a 100%);
     color: white;
     font-family: Arial, sans-serif;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 }
 
-/* Background */
+/* BACKGROUND */
 
 .background {
-    position: absolute;
+    position: fixed;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    overflow: hidden;
 }
 
 .background h1 {
-    font-size: clamp(100px, 22vw, 330px);
+    font-size: clamp(100px, 20vw, 300px);
     font-weight: 1000;
-    letter-spacing: -15px;
+    letter-spacing: -12px;
+    color: rgba(255,255,255,0.025);
     white-space: nowrap;
-    color: #171b19;
-    text-shadow:
-        3px 3px 0 #0b0e0c,
-        -2px -2px 0 #202522,
-        0 0 30px #080a09;
-    transform: rotate(-8deg);
     user-select: none;
 }
 
-/* Timer */
-
-.timer {
-    position: absolute;
-    top: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    color: #a0aaa3;
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: bold;
-}
-
-.timer span {
-    display: block;
-    margin-top: 10px;
-    color: #dce4de;
-    font-size: 23px;
-    letter-spacing: 5px;
-}
-
-/* Main */
+/* MAIN */
 
 .main {
     position: relative;
     z-index: 2;
+    width: min(90%, 550px);
     text-align: center;
+    margin-top: -40px;
 }
 
+/* GO DEEP PANEL */
+
+.title-panel {
+    width: 100%;
+    padding: 35px 15px;
+    background: rgba(25, 32, 27, 0.65);
+    border: 1px solid rgba(160, 255, 185, 0.18);
+    box-shadow:
+        0 0 40px rgba(0,255,100,0.04),
+        inset 0 0 30px rgba(255,255,255,0.015);
+    backdrop-filter: blur(8px);
+}
+
+.title {
+    font-size: clamp(55px, 11vw, 95px);
+    font-weight: 1000;
+    letter-spacing: 5px;
+    margin: 0;
+    color: #e9f0eb;
+    text-shadow: 0 0 25px rgba(255,255,255,0.08);
+}
+
+/* TIMER PANEL */
+
+.timer-panel {
+    margin-top: 12px;
+    width: 100%;
+    min-height: 65px;
+    padding: 15px 20px;
+    background: rgba(15, 21, 17, 0.55);
+    border: 1px solid rgba(180,255,195,0.12);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer-label {
+    font-size: 12px;
+    color: #aab5ad;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.timer-dots {
+    font-size: 17px;
+    color: #83ff9d;
+    letter-spacing: 3px;
+    min-width: 35px;
+    text-align: left;
+}
+
+/* RESULT */
+
 .result {
-    height: 190px;
+    margin-top: 35px;
+    min-height: 180px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: scale(.7);
+    transform: scale(.8);
     transition: .3s;
 }
 
@@ -96,36 +127,39 @@ body {
 }
 
 .result-name {
-    font-size: 85px;
+    font-size: clamp(55px, 12vw, 85px);
     font-weight: 1000;
     letter-spacing: 5px;
 }
 
 .result-chance {
-    font-size: 15px;
-    color: #aaa;
-    letter-spacing: 3px;
-    margin-top: 5px;
+    color: #b4b4b4;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-top: 8px;
 }
 
 .result-type {
-    font-size: 13px;
+    color: #999;
+    font-size: 12px;
+    font-weight: bold;
     letter-spacing: 5px;
     margin-top: 8px;
-    color: #aaa;
-    font-weight: bold;
 }
+
+/* BUTTONS */
 
 .roll {
     position: fixed;
+    z-index: 5;
     bottom: 65px;
     left: 50%;
     transform: translateX(-50%);
     width: 190px;
     height: 58px;
-    background: #dce5dd;
-    border: none;
-    color: #101410;
+    background: #dce8df;
+    border: 1px solid white;
+    color: #111812;
     font-size: 17px;
     font-weight: 1000;
     letter-spacing: 5px;
@@ -134,9 +168,8 @@ body {
 }
 
 .roll:hover {
-    background: #8cffad;
-    box-shadow: 0 0 30px #43ff8060;
-    transform: translateX(-50%) scale(1.06);
+    background: #83ff9d;
+    box-shadow: 0 0 30px #55ff8860;
 }
 
 .roll:disabled {
@@ -145,15 +178,17 @@ body {
 }
 
 .ok {
-    margin-top: 25px;
-    padding: 12px 40px;
-    background: transparent;
+    margin-top: 22px;
+    padding: 12px 45px;
+    background: rgba(255,255,255,0.04);
     border: 1px solid #777;
     color: white;
     font-size: 13px;
+    font-weight: bold;
     letter-spacing: 4px;
     cursor: pointer;
     display: none;
+    transition: .2s;
 }
 
 .ok:hover {
@@ -161,24 +196,30 @@ body {
     color: black;
 }
 
+/* ANIMATION */
+
 .rolling {
     animation: shake .12s infinite;
 }
 
 @keyframes shake {
-    0% { transform: translateX(-3px) scale(1.03); }
-    50% { transform: translateX(3px) scale(.97); }
-    100% { transform: translateX(-3px) scale(1.03); }
+    0% { transform: translateX(-3px) scale(1.02); }
+    50% { transform: translateX(3px) scale(.98); }
+    100% { transform: translateX(-3px) scale(1.02); }
 }
 
-@media(max-width:600px) {
-    .background h1 {
-        font-size: 100px;
-        letter-spacing: -7px;
+@media(max-width: 600px) {
+    .main {
+        width: 90%;
     }
 
-    .result-name {
-        font-size: 58px;
+    .title {
+        letter-spacing: 2px;
+    }
+
+    .timer-label {
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 }
 </style>
@@ -190,19 +231,27 @@ body {
     <h1>GO DEEP</h1>
 </div>
 
-<div class="timer">
-    TIMER RESTARTING
-    <span id="timer">.</span>
-</div>
-
 <div class="main">
 
+    <div class="title-panel">
+        <h1 class="title">GO DEEP</h1>
+    </div>
+
+    <div class="timer-panel">
+        <span class="timer-label">TIMER RESTARTING</span>
+        <span class="timer-dots" id="timer">.</span>
+    </div>
+
     <div class="result" id="result">
+
         <div class="result-name" id="name"></div>
+
         <div class="result-chance" id="chance"></div>
+
         <div class="result-type" id="type"></div>
 
         <button class="ok" id="ok" onclick="closeResult()">OK</button>
+
     </div>
 
 </div>
@@ -211,7 +260,7 @@ body {
 
 <script>
 
-/* LIVE TIMER */
+/* TIMER */
 
 const timer = document.getElementById("timer");
 
@@ -219,12 +268,12 @@ const dots = [".", "..", "..."];
 let dotIndex = 0;
 
 setInterval(() => {
-    timer.textContent = dots[dotIndex];
     dotIndex = (dotIndex + 1) % dots.length;
+    timer.textContent = dots[dotIndex];
 }, 1000);
 
 
-/* ROLL SYSTEM */
+/* ROLL */
 
 let rolling = false;
 
@@ -245,34 +294,34 @@ function roll() {
     result.classList.remove("show");
     okButton.style.display = "none";
 
-    let animationCount = 0;
+    let count = 0;
 
     const animation = setInterval(() => {
 
-        animationCount++;
+        result.classList.add("show", "rolling");
 
-        nameText.textContent =
-            Math.random() > 0.5 ? "DOUBLE" : "WIND";
+        if (Math.random() < 0.5) {
+            nameText.textContent = "DOUBLE";
+            nameText.style.color = "white";
+        } else {
+            nameText.textContent = "WIND";
+            nameText.style.color = "#53ff86";
+        }
 
-        nameText.style.color =
-            Math.random() > 0.5 ? "white" : "#53ff86";
+        count++;
 
-        result.classList.add("show");
-        result.classList.add("rolling");
-
-        if (animationCount >= 18) {
+        if (count >= 18) {
 
             clearInterval(animation);
 
             result.classList.remove("rolling");
 
-            /* 1 in 2 DOUBLE, 1 in 4 WIND */
             const random = Math.random();
 
             if (random < 0.5) {
 
                 nameText.textContent = "DOUBLE";
-                nameText.style.color = "#ffffff";
+                nameText.style.color = "white";
                 chanceText.textContent = "1 IN 2";
                 typeText.textContent = "COMMON";
 
@@ -287,13 +336,13 @@ function roll() {
 
             okButton.style.display = "inline-block";
             rolling = false;
-
         }
 
     }, 110);
-
-    /* Button stays disabled until OK */
 }
+
+
+/* CLOSE RESULT */
 
 function closeResult() {
 
@@ -316,3 +365,4 @@ function closeResult() {
 
 </body>
 </html>
+
