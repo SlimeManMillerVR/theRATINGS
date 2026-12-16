@@ -13,33 +13,43 @@
 
 body {
     margin: 0;
-    padding: 0;
-    background: #171a19;
+    background-color: #101412;
+    background-image:
+        linear-gradient(rgba(57,255,20,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.025) 1px, transparent 1px);
+    background-size: 35px 35px;
     color: white;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
     text-align: center;
-    padding: 35px 15px 20px;
+    padding: 40px 15px 20px;
 }
 
 header h1 {
-    font-size: clamp(32px, 6vw, 55px);
-    font-weight: 900;
-    letter-spacing: 4px;
+    font-size: clamp(35px, 7vw, 60px);
+    font-weight: 1000;
+    letter-spacing: 6px;
     margin: 0;
-    color: #baffb5;
-    text-shadow: 0 0 10px #39ff14, 0 0 25px #39ff14;
+    color: #eaffea;
+    text-shadow:
+        0 0 5px #39ff14,
+        0 0 15px #39ff14,
+        0 0 35px #16ff00,
+        0 0 60px #16ff00;
 }
 
 .header-line {
     width: 85%;
     max-width: 750px;
-    height: 2px;
+    height: 3px;
     background: #39ff14;
-    box-shadow: 0 0 12px #39ff14;
-    margin: 20px auto;
+    box-shadow:
+        0 0 8px #39ff14,
+        0 0 20px #39ff14,
+        0 0 35px #39ff14;
+    margin: 22px auto;
 }
 
 .container {
@@ -49,99 +59,140 @@ header h1 {
 }
 
 .category {
-    color: #65ff4c;
+    color: #39ff14;
     font-size: 17px;
     font-weight: 900;
-    letter-spacing: 3px;
-    margin: 35px 0 15px;
+    letter-spacing: 5px;
+    margin: 40px 0 20px;
+    text-shadow: 0 0 12px #39ff14;
 }
 
 .monster {
-    border: 2px solid #39ff14;
-    border-radius: 5px;
-    background: #202522;
-    padding: 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 0 8px rgba(57,255,20,0.25);
-    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #39ff14;
+    border-left: 4px solid #39ff14;
+    border-radius: 3px;
+    background: linear-gradient(110deg, #17221a, #151a18 70%);
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow:
+        0 0 8px rgba(57,255,20,0.35),
+        inset 0 0 15px rgba(57,255,20,0.04);
+    transition: 0.25s;
+}
+
+.monster::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75px;
+    height: 75px;
+    border-top: 2px solid #39ff14;
+    border-right: 2px solid #39ff14;
+    opacity: 0.7;
 }
 
 .monster:hover {
-    box-shadow: 0 0 18px rgba(57,255,20,0.55);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    border-color: #aaff99;
+    box-shadow:
+        0 0 12px #39ff14,
+        0 0 30px rgba(57,255,20,0.4),
+        inset 0 0 20px rgba(57,255,20,0.08);
 }
 
 .monster-name {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
+    font-size: 27px;
+    font-weight: 1000;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
 }
 
 .mode {
+    color: #b8c1ba;
     font-size: 13px;
     font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.mode span {
+    font-weight: 1000;
 }
 
 .default {
     color: #ffe04b;
+    text-shadow: 0 0 8px #ffe04b, 0 0 18px #ffe04b;
 }
 
 .passive {
     color: #39ff75;
+    text-shadow: 0 0 8px #39ff75, 0 0 18px #39ff75;
 }
 
 .aggressive {
     color: #ff4545;
+    text-shadow: 0 0 8px #ff4545, 0 0 18px #ff4545;
 }
 
 .rating-title {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 1px;
-    color: #b9b9b9;
-    margin-bottom: 5px;
+    letter-spacing: 3px;
+    color: #89958c;
+    margin-bottom: 8px;
 }
 
 .rating {
-    font-size: 23px;
-    font-weight: 900;
+    font-size: 26px;
+    font-weight: 1000;
     color: #65ff4c;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 7px #39ff14,
+        0 0 20px #39ff14;
 }
 
 .rated-by {
-    color: #888;
+    color: #7d8b80;
     font-size: 10px;
-    letter-spacing: 1px;
-    margin-top: 4px;
+    letter-spacing: 2px;
+    margin-top: 7px;
 }
 
 .uncounted {
     color: #ffe04b;
-    font-size: 16px;
-    font-weight: 900;
+    font-size: 15px;
+    font-weight: 1000;
     letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255,224,75,0.6);
 }
 
 .footer {
     text-align: center;
-    color: #858585;
-    font-size: 12px;
+    color: #7d8b80;
+    font-size: 11px;
     font-weight: bold;
-    letter-spacing: 1px;
-    line-height: 1.8;
-    padding: 35px 20px 45px;
+    letter-spacing: 2px;
+    line-height: 2;
+    padding: 40px 20px 50px;
+    text-shadow: 0 0 8px rgba(57,255,20,0.2);
 }
 
 @media(max-width: 500px) {
     .monster {
-        padding: 18px;
+        padding: 20px;
     }
 
     .monster-name {
-        font-size: 22px;
+        font-size: 23px;
+    }
+
+    .rating {
+        font-size: 23px;
     }
 }
 </style>
@@ -156,42 +207,34 @@ header h1 {
 
 <main class="container">
 
-    <div class="category">MONSTERS</div>
+    <div class="category">MONSTERS //</div>
 
-    <!-- GRINER -->
     <div class="monster">
         <div class="monster-name">GRINER</div>
-        <div class="mode default">MODE: DEFAULT</div>
-
+        <div class="mode">MODE: <span class="default">DEFAULT</span></div>
         <div class="rating-title">BTM RATINGS</div>
         <div class="rating">RATED 6/10</div>
         <div class="rated-by">RATED BY COOLEST</div>
     </div>
 
-    <!-- CHAINSAW -->
     <div class="monster">
         <div class="monster-name">CHAINSAW</div>
-        <div class="mode passive">MODE: PASSIVE</div>
-
+        <div class="mode">MODE: <span class="passive">PASSIVE</span></div>
         <div class="rating-title">BTM RATINGS</div>
         <div class="rating">RATED 9/10</div>
         <div class="rated-by">RATED BY COOLEST</div>
     </div>
 
-    <!-- MINER -->
     <div class="monster">
         <div class="monster-name">MINER</div>
-        <div class="mode default">MODE: DEFAULT</div>
-
+        <div class="mode">MODE: <span class="default">DEFAULT</span></div>
         <div class="rating-title">BTM RATINGS</div>
         <div class="uncounted">RATINGS COULDN'T BE FOUND</div>
     </div>
 
-    <!-- DEMON -->
     <div class="monster">
         <div class="monster-name">DEMON</div>
-        <div class="mode aggressive">MODE: AGGRESSIVE</div>
-
+        <div class="mode">MODE: <span class="aggressive">AGGRESSIVE</span></div>
         <div class="rating-title">BTM RATINGS</div>
         <div class="rating">RATED 10/10</div>
         <div class="rated-by">RATED BY COOLEST</div>
@@ -200,7 +243,7 @@ header h1 {
 </main>
 
 <footer class="footer">
-    MORE MONSTERS WILL BE ADDED TO THE LIST
+    MORE MONSTERS WILL BE ADDED TO THE LIST<br>
     WHEN THEY ARE RELEASED IN THE GAME.
 </footer>
 
